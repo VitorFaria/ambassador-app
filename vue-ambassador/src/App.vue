@@ -1,6 +1,11 @@
+<script setup lang="ts">
+import AppBar from './components/AppBar.vue';
+
+</script>
+
 <template>
   <v-app>
-    <v-app-bar title="Ambassador Portal" />
+    <AppBar />
     <v-main>
       <router-view />
     </v-main>
