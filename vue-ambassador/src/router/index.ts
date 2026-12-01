@@ -32,15 +32,17 @@ router.beforeEach(async (to) => {
     return true
   }
 
-  try {
-    await store.dispatch('fetchAuthenticatedUser')
-    return store.state.user ? true : { name: 'login' }
-  } catch (error) {
-    if (axios.isAxiosError(error) && error.response?.status === 401) {
-      return { name: 'login' }
+  if (!store.state.hasCheckedAuth && !store.state.user) {
+    try {
+      await store.dispatch('fetchAuthenticatedUser')
+      return store.state.user ? true : { name: 'login' }
+    } catch (error) {
+      if (axios.isAxiosError(error) && error.response?.status === 401) {
+        return { name: 'login' }
+      }
+  
+      throw error
     }
-
-    throw error
   }
 })
 
