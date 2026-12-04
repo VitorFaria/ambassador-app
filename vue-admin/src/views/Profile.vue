@@ -3,7 +3,7 @@ import AppTextField from '@/components/AppTextField.vue';
 import { api } from '@/services/api';
 import type { RootState } from '@/store';
 import type { IAuthenticatedUser } from '@/types/user.interface';
-import { computed, ref } from 'vue';
+import { computed, reactive, ref } from 'vue';
 import { useStore } from 'vuex';
 
   const store = useStore<RootState>()
@@ -11,12 +11,16 @@ import { useStore } from 'vuex';
   
   const accountForm = ref()
   const passwordForm = ref()
-  const firstName = ref(user.value?.first_name)
-  const lastName = ref(user.value?.last_name)
-  const email = ref(user.value?.email)
-  const currentPassword = ref('')
-  const newPassword = ref('')
-  const newPasswordConfirmation = ref('')
+   const infoData = reactive({
+    first_name: user.value?.first_name,
+    last_name: user.value?.last_name,
+    email: user.value?.email
+  })
+  const passwordData = reactive({
+    current_password: '',
+    password: '',
+    password_confirmation: ''
+  })
   const isSubmitting = ref(false)
   const isSubmittingPassword = ref(false)
   const errorMessage = ref<string | null>(null)
@@ -48,7 +52,7 @@ import { useStore } from 'vuex';
   
   const newPasswordConfirmationRules = [
     (value: string) => !!value || 'Please confirm your password.',
-    (value: string) => value === newPassword.value || 'Passwords do not match.'
+    (value: string) => value === passwordData.password || 'Passwords do not match.'
   ]
 
   async function accountSubmit() {
@@ -60,11 +64,7 @@ import { useStore } from 'vuex';
     isSubmitting.value = true
 
     try {
-      const { data } = await api.put<IAuthenticatedUser>('/user/info', {
-        first_name: firstName.value,
-        last_name: lastName.value,
-        email: email.value
-      })
+      const { data } = await api.put<IAuthenticatedUser>('/user/info', infoData)
 
       store.commit('setUser', data)
     } catch (err) {
@@ -84,11 +84,8 @@ import { useStore } from 'vuex';
     isSubmittingPassword.value = true
 
     try {
-      await api.put('/user/password', {
-        current_password: currentPassword.value,
-        password: newPassword.value,
-        password_confirmation: newPasswordConfirmation.value
-      })
+      await api.put('/user/password', passwordData)
+      passwordForm.value.reset()
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
       console.error(errorMessage)
@@ -111,7 +108,7 @@ import { useStore } from 'vuex';
         {{ errorMessage }}
       </v-alert>
       <AppTextField
-        v-model="firstName"
+        v-model="infoData.first_name"
         label="First Name"
         type="input"
         autocomplete="first_name"
@@ -119,7 +116,7 @@ import { useStore } from 'vuex';
       />
 
       <AppTextField
-        v-model="lastName"
+        v-model="infoData.last_name"
         label="Last Name"
         type="input"
         autocomplete="last_name"
@@ -127,7 +124,7 @@ import { useStore } from 'vuex';
       />
 
       <AppTextField
-        v-model="email"
+        v-model="infoData.email"
         label="Email"
         type="input"
         autocomplete="email"
@@ -156,7 +153,7 @@ import { useStore } from 'vuex';
         {{ errorMessage }}
       </v-alert>
       <AppTextField
-        v-model="currentPassword"
+        v-model="passwordData.current_password"
         label="Current Password"
         type="password"
         autocomplete="current-password"
@@ -164,7 +161,7 @@ import { useStore } from 'vuex';
       />
 
       <AppTextField
-        v-model="newPassword"
+        v-model="passwordData.password"
         label="New Password"
         type="password"
         autocomplete="new-password"
@@ -172,7 +169,7 @@ import { useStore } from 'vuex';
       />
 
       <AppTextField
-        v-model="newPasswordConfirmation"
+        v-model="passwordData.password_confirmation"
         label="Confirm Password"
         type="password"
         autocomplete="new-password-confirmation"
