@@ -15,15 +15,26 @@ import { computed } from 'vue';
 <template>
   <v-app-bar flat border="b">
     <div class="d-flex align-center ga-2 ms-2">
-      <v-btn variant="text" to="/frontend">Frontend</v-btn>
+      <v-btn variant="text" to="/">Frontend</v-btn>
       <v-btn variant="text" to="/backend">Backend</v-btn>
     </div>
     <v-spacer />
 
     <div class="d-flex align-center ga-2 me-2">
       <template v-if="user">
-        <span class="text-body-2 font-weight-medium me-1">
-          {{ user.first_name }} {{ user.last_name }}
+        <span v-if="user" class="mr-4">
+          <router-link
+            class="
+            text-body-2
+            font-weight-medium 
+            me-1
+            text-grey-darken-3 
+            text-decoration-none 
+            text-capitalize" 
+            to="/profile"
+          >
+          {{  user.first_name }} {{  user.last_name }}
+          </router-link>
         </span>
         <v-btn
           variant="outlined"
