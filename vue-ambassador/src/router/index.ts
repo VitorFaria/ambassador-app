@@ -4,6 +4,8 @@ import Register from '@/views/Register.vue'
 import Login from '@/views/Login.vue'
 import store from '@/store/index.ts'
 import axios from 'axios'
+import Profile from '@/views/Profile.vue'
+import ProductsFrontend from '@/views/ProductsFrontend.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -19,9 +21,18 @@ const router = createRouter({
       component: Login,
     },
     {
+      path: '/guest',
+      name: 'home-guest',
+      component: HomeView,
+    },
+    {
       path: '/',
       name: 'home',
       component: HomeView,
+      children: [
+        { path: '/', name: 'products-frontend', component: ProductsFrontend },
+        { path: '/profile', name: 'profile', component: Profile},
+      ],
       meta: { requiresAuth: true },
     },
   ],
