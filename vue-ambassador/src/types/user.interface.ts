@@ -4,4 +4,5 @@ export interface IAuthenticatedUser {
   last_name: string
   email: string
   is_ambassador: boolean
+  revenue: number
 }
