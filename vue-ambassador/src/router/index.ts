@@ -6,6 +6,7 @@ import store from '@/store/index.ts'
 import axios from 'axios'
 import Profile from '@/views/Profile.vue'
 import ProductsFrontend from '@/views/ProductsFrontend.vue'
+import Stats from '@/views/Stats.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -32,6 +33,7 @@ const router = createRouter({
       children: [
         { path: '/', name: 'products-frontend', component: ProductsFrontend },
         { path: '/profile', name: 'profile', component: Profile},
+        { path: '/stats', name: 'stats', component: Stats},
       ],
       meta: { requiresAuth: true },
     },

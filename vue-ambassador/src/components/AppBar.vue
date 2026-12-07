@@ -39,6 +39,13 @@ import { computed } from 'vue';
         <v-btn
           variant="outlined"
           size="small"
+          to="/stats"
+        >
+          View Stats
+        </v-btn>
+        <v-btn
+          variant="outlined"
+          size="small"
           @click="handleLogout"
         >
           Logout
