@@ -3,6 +3,7 @@ import router from '@/router';
 import store from '@/store';
 import type { IAuthenticatedUser } from '@/types/user.interface';
 import { computed } from 'vue';
+import Button from './Button.vue';
 
   const user = computed<IAuthenticatedUser>(() => store.getters.user)
 
@@ -36,28 +37,39 @@ import { computed } from 'vue';
           {{  user.first_name }} {{  user.last_name }}
           </router-link>
         </span>
-        <v-btn
+        <Button
           variant="outlined"
           size="small"
+          color="inherit"
           to="/stats"
-        >
-          View Stats
-        </v-btn>
-        <v-btn
+          title="View Stats"
+        />
+        <Button
+         variant="outlined"
+         size="small"
+         color="primary"
+         to="/rankings"
+         title="Rankings"
+        />
+        <Button
           variant="outlined"
           size="small"
           @click="handleLogout"
-        >
-          Logout
-        </v-btn>
+          title="Logout"
+        />
       </template>
       <template v-else>
-        <v-btn variant="text" to="/register">
-          Signup
-        </v-btn>
-        <v-btn variant="text" color="primary" to="/login">
-          Login
-        </v-btn>
+        <Button
+          variant="text"
+          to="/register"
+          title="Signup"
+        />
+        <Button
+          variant="text"
+          to="/login"
+          color="primary"
+          title="Login"
+        />
       </template>
     </div>
   </v-app-bar>
