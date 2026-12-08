@@ -7,6 +7,7 @@ import axios from 'axios'
 import Profile from '@/views/Profile.vue'
 import ProductsFrontend from '@/views/ProductsFrontend.vue'
 import Stats from '@/views/Stats.vue'
+import Rankings from '@/views/Rankings.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -34,6 +35,7 @@ const router = createRouter({
         { path: '/', name: 'products-frontend', component: ProductsFrontend },
         { path: '/profile', name: 'profile', component: Profile},
         { path: '/stats', name: 'stats', component: Stats},
+        { path: '/rankings', name: 'rankings', component: Rankings},
       ],
       meta: { requiresAuth: true },
     },
