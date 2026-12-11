@@ -4,6 +4,9 @@ import store from '@/store';
 import type { IAuthenticatedUser } from '@/types/user.interface';
 import { computed } from 'vue';
 import Button from './Button.vue';
+import { useRoute } from 'vue-router';
+
+  const route = useRoute()
 
   const user = computed<IAuthenticatedUser>(() => store.getters.user)
 
@@ -11,13 +14,28 @@ import Button from './Button.vue';
     await store.dispatch('logout')
     await router.replace({ name: 'login' })
   }
+
+  const isFrontendActive = computed(() => route.path === '/')
+  const isBackendActive = computed(() => route.path.startsWith('/backend'))
 </script>
 
 <template>
   <v-app-bar flat border="b">
     <div class="d-flex align-center ga-2 ms-2">
-      <v-btn variant="text" to="/">Frontend</v-btn>
-      <v-btn variant="text" to="/backend">Backend</v-btn>
+      <Button
+        variant="text"
+        to="/"
+        title="Frontend"
+        active-color="primary"
+        :active="isFrontendActive"
+      />
+      <Button
+        variant="text"
+        to="/backend"
+        title="Backend"
+        active-color="primary"
+        :active="isBackendActive"
+      />
     </div>
     <v-spacer />
 
