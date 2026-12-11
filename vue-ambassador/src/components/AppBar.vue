@@ -10,31 +10,39 @@ import { useRoute } from 'vue-router';
 
   const user = computed<IAuthenticatedUser>(() => store.getters.user)
 
+  interface INavItem {
+    title: string
+    to: string
+    exact: boolean
+    color?: string
+  }
+
+  const productNavItems: INavItem[] = [
+    { title: 'Frontend', to: '/', exact: true },
+    { title: 'Backend', to: '/backend', exact: false }
+  ]
+
+  const accountNavItems: INavItem[] = [
+    { title: 'View Stats', to: '/stats', exact: false, color: 'inherit' },
+    { title: 'Rankings', to: '/rankings', exact: false, color: 'primary' }
+  ]
+
   async function handleLogout() {
     await store.dispatch('logout')
     await router.replace({ name: 'login' })
   }
-
-  const isFrontendActive = computed(() => route.path === '/')
-  const isBackendActive = computed(() => route.path.startsWith('/backend'))
 </script>
 
 <template>
   <v-app-bar flat border="b">
     <div class="d-flex align-center ga-2 ms-2">
-      <Button
+      <Button v-if="user" v-for="item in productNavItems"
+        :key="item.to"
         variant="text"
-        to="/"
-        title="Frontend"
+        :to="item.to"
+        :title="item.title"
+        :exact="item.exact"
         active-color="primary"
-        :active="isFrontendActive"
-      />
-      <Button
-        variant="text"
-        to="/backend"
-        title="Backend"
-        active-color="primary"
-        :active="isBackendActive"
       />
     </div>
     <v-spacer />
@@ -55,19 +63,13 @@ import { useRoute } from 'vue-router';
           {{  user.first_name }} {{  user.last_name }}
           </router-link>
         </span>
-        <Button
+        <Button v-for="item in accountNavItems"
           variant="outlined"
           size="small"
-          color="inherit"
-          to="/stats"
-          title="View Stats"
-        />
-        <Button
-         variant="outlined"
-         size="small"
-         color="primary"
-         to="/rankings"
-         title="Rankings"
+          :color="item.color"
+          :to="item.to"
+          :exact="item.exact"
+          :title="item.title"
         />
         <Button
           variant="outlined"
