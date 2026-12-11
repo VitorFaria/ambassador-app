@@ -1,31 +1,27 @@
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import Products from './Products.vue';
+import type { IProduct } from '@/types/product.interface.ts';
+import { api } from '@/services/api.ts';
+
+  const errorMessage = ref<string | null>(null)
+  const products = ref<IProduct[]>([])
+
+  onMounted(async () => {
+    try {
+      const {data} = await api.get<IProduct[]>('/products/frontend')
+
+      products.value = data
+    } catch (err) {
+      errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
+      console.error(errorMessage)
+      products.value = []
+    }
+  })
+</script>
+
 <template>
-  <v-card
-    class="mx-auto"
-    max-width="300"
-  >
-    <v-img
-      class="align-end text-white"
-      height="200"
-      src="https://cdn.vuetifyjs.com/images/cards/docks.jpg"
-      cover
-    >
-      <v-card-title>Top 10 Australian beaches</v-card-title>
-    </v-img>
-
-    <v-card-subtitle class="pt-4">
-      Number 10
-    </v-card-subtitle>
-
-    <v-card-text>
-      <div>Whitehaven Beach</div>
-
-      <div>Whitsunday Island, Whitsunday Islands</div>
-    </v-card-text>
-
-    <v-card-actions>
-      <v-btn color="orange" text="Share"></v-btn>
-
-      <v-btn color="orange" text="Explore"></v-btn>
-    </v-card-actions>
-  </v-card>
+  <Products 
+    :products="products"
+  />
 </template>
