@@ -9,9 +9,11 @@ import { computed, ref } from 'vue';
     label: string,
     type?: string,
     icon?: string,
+    variant?: 'outlined' | 'filled' | 'solo' | 'plain' | 'underlined',
     errorMessages?: string | string[]
   }>(), {
-    type: 'text'
+    type: 'text',
+    variant: 'outlined'
   })
   
   const model = defineModel<string | number | null>()
@@ -30,7 +32,7 @@ import { computed, ref } from 'vue';
     v-model="model"
     v-bind="$attrs"
     class="mb-2"
-    variant="outlined"
+    :variant="variant"
     :label="label"
     :type="inputType"
     :prepend-inner-icon="icon"
