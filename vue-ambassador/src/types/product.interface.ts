@@ -17,3 +17,7 @@ interface IPagination {
   currentPage: number
   lastPage: number
 }
+
+export interface IProductFilters {
+  search: string
+}
