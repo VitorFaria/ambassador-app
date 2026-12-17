@@ -14,29 +14,52 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
   })
 
   const emit = defineEmits<{
-    setFilters: [query: string]
+    setFilters: [query: Partial<IProductFilters>]
   }>()
+
+  const sort = [
+    {title: 'Select', value: ''},
+    {title: 'ASC', value: 'asc'},
+    {title: 'DESC', value: 'desc'}
+  ]
 
   const MIN_SEARCH_CHARS = 3
 
   function onSearch(value: string | number | null | undefined) {
     const text = value == null ? '' : String(value).trim()
     if (text.length === 0 || text.length >= MIN_SEARCH_CHARS) {
-      emit('setFilters', text)
+      emit('setFilters', { search: text })
     }
+  }
+
+  function onSort(type: string) {
+    emit('setFilters', {sort: type.toLowerCase()})
   }
 </script>
 
 <template>
   <v-container>
-    <AppTextField
-      :model-value="filters?.search"
-      label="Search"
-      type="text"
-      variant="underlined"
-      icon="mdi-magnify"
-      @update:model-value="onSearch"
-    />
+    <v-row>
+      <v-col cols="8" sm="8" md="8">
+        <AppTextField
+          :model-value="filters?.search"
+          label="Search"
+          type="text"
+          variant="underlined"
+          icon="mdi-magnify"
+          @update:model-value="onSearch"
+        />
+      </v-col>
+      <v-col cols="4" sm="4" md="4">
+        <v-select
+          :model-value="filters?.sort"
+          label="Sort By Price"
+          :items="sort"
+          variant="underlined"
+          @update:model-value="onSort"
+        ></v-select>
+      </v-col>
+    </v-row>
     <v-row>
       <v-col
         v-for="product in products"
