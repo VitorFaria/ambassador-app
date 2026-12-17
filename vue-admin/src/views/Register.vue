@@ -49,7 +49,7 @@ import { ref } from 'vue'
       await router.push('/login')
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
     } finally {
       isSubmitting.value = false
     }

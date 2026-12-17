@@ -64,7 +64,7 @@ onMounted(async() => {
     }
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : 'No data retrieved from current product.'
-    console.error(errorMessage)
+    console.error(errorMessage.value)
   }
 })
 
@@ -145,7 +145,7 @@ async function saveProduct() {
     await router.push('/products')
   } catch (err) {
     errorMessage.value = err instanceof Error ? err.message : 'Product could not be created.'
-    console.error(errorMessage)
+    console.error(errorMessage.value)
   } finally {
     isSubmitting.value = false
   }

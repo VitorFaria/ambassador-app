@@ -31,7 +31,7 @@ import type { IProduct } from '@/types/product.interface.ts'
       }
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
       products.value = []
     }
   })
@@ -52,7 +52,7 @@ import type { IProduct } from '@/types/product.interface.ts'
       selectedProduct.value = null
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Product could not be deleted.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
     } finally {
       deleting.value = false
     }

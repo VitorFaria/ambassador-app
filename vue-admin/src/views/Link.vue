@@ -25,7 +25,7 @@ import { useRoute } from 'vue-router';
       links.value = data
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
     }
   })
 

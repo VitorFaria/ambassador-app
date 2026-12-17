@@ -38,7 +38,7 @@ import store from '@/store';
       await router.push('/')
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
     } finally {
       isSubmitting.value = false
     }

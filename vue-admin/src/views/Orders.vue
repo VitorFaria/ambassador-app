@@ -27,7 +27,7 @@ import { onMounted, ref } from 'vue';
       console.log(orders)
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
       orders.value = []
     }
   })
