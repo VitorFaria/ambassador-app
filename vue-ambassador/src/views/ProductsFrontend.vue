@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import Products from './Products.vue';
-import type { IProduct } from '@/types/product.interface.ts';
+import type { IProduct, IProductFilters } from '@/types/product.interface.ts';
 import { api } from '@/services/api.ts';
 
   const errorMessage = ref<string | null>(null)
   const products = ref<IProduct[]>([])
-  const filteredProducts = ref<IProduct[]>([])
-  const filters = reactive({
-    search: ''
+  const filters = reactive<IProductFilters>({
+    search: '',
+    sort: ''
   })
 
   onMounted(async () => {
@@ -16,23 +16,37 @@ import { api } from '@/services/api.ts';
       const {data} = await api.get<IProduct[]>('/products/frontend')
 
       products.value = data
-      filteredProducts.value = data
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
       products.value = []
-      filteredProducts.value = []
     }
   })
 
-  function filtersChanged(query: string) {
-    filters.search = query
+  const filteredProducts = computed(() => {
+    const text = filters.search.toLowerCase()
 
-    let filtered = products.value.filter(p => p.title.toLowerCase().includes(filters.search.toLowerCase())
-      || p.description.toLowerCase().includes(filters.search.toLowerCase()))
+    const filtered = products.value.filter(p => 
+      p.title.toLowerCase().includes(text)
+      || p.description.toLowerCase().includes(text))
 
-    filteredProducts.value = filtered
-    return filteredProducts.value
+    if (filters.sort === 'asc' || filters.sort === 'desc') {
+      filtered.sort((a, b) => {
+        const diff = a.price - b.price
+
+        if (diff === 0) return 0
+
+        const sign = Math.abs(diff) / diff
+
+        return filters.sort === 'asc' ? sign : -sign
+      })
+    }
+
+    return filtered
+  })
+
+  function filtersChanged(query: Partial<IProductFilters>) {
+    Object.assign(filters, query)
   }
 </script>
 
