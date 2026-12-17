@@ -20,4 +20,5 @@ interface IPagination {
 
 export interface IProductFilters {
   search: string
+  sort: string
 }
