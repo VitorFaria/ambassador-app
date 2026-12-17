@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue';
 import Products from './Products.vue';
-import type { IProduct, IProductWithPagination } from '@/types/product.interface.ts';
+import type { IProduct, IProductFilters, IProductWithPagination } from '@/types/product.interface.ts';
 import { api } from '@/services/api.ts';
 
   const errorMessage = ref<string | null>(null)
   const products = ref<IProduct[]>([])
-  const filters = reactive({
-    search: ''
+  const filters = reactive<IProductFilters>({
+    search: '',
+    sort: ''
   })
 
   async function fetchProducts() {
@@ -16,20 +17,21 @@ import { api } from '@/services/api.ts';
     try {
       const {data} = await api.get<IProductWithPagination>('/products/backend', {
         params: {
-          search: filters.search
+          search: filters.search || undefined,
+          sort: filters.sort || undefined
         }
       })
 
       products.value = data.data
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
-      console.error(errorMessage)
+      console.error(errorMessage.value)
       products.value = []
     }
   }
 
-  async function handleSetFilters(query: string) {
-    filters.search = query
+  async function handleSetFilters(query: Partial<IProductFilters>) {
+    Object.assign(filters, query)
     await fetchProducts()
   }
 
