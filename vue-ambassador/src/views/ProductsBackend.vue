@@ -8,7 +8,8 @@ import { api } from '@/services/api.ts';
   const products = ref<IProduct[]>([])
   const filters = reactive<IProductFilters>({
     search: '',
-    sort: ''
+    sort: '',
+    page: 1
   })
 
   async function fetchProducts() {
@@ -18,11 +19,12 @@ import { api } from '@/services/api.ts';
       const {data} = await api.get<IProductWithPagination>('/products/backend', {
         params: {
           search: filters.search || undefined,
-          sort: filters.sort || undefined
+          sort: filters.sort || undefined,
+          page: filters.page || undefined
         }
       })
 
-      products.value = data.data
+      products.value = filters.page === 1 ? data.data : [...products.value, ...data.data]
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
       console.error(errorMessage.value)
