@@ -8,7 +8,8 @@ import { api } from '@/services/api.ts';
   const products = ref<IProduct[]>([])
   const filters = reactive<IProductFilters>({
     search: '',
-    sort: ''
+    sort: '',
+    page: 1,
   })
 
   onMounted(async () => {
