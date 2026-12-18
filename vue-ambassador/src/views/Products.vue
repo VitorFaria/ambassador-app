@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import AppTextField from '@/components/AppTextField.vue';
+import Button from '@/components/Button.vue';
 import type { IProduct, IProductFilters } from '@/types/product.interface';
 
   const props = defineProps({
@@ -28,12 +29,16 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
   function onSearch(value: string | number | null | undefined) {
     const text = value == null ? '' : String(value).trim()
     if (text.length === 0 || text.length >= MIN_SEARCH_CHARS) {
-      emit('setFilters', { search: text })
+      emit('setFilters', { search: text, page: 1 })
     }
   }
 
   function onSort(type: string) {
-    emit('setFilters', {sort: type.toLowerCase()})
+    emit('setFilters', {sort: type.toLowerCase(), page: 1})
+  }
+
+  function loadMore() {
+    emit('setFilters', { page: (props.filters?.page ?? 1) + 1 })
   }
 </script>
 
@@ -88,5 +93,13 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
         </v-card>
       </v-col>
     </v-row>
+    <div class="d-flex justify-center mt-5">
+      <Button
+        variant="flat"
+        color="primary"
+        title="Load more"
+        @click="loadMore"
+      />
+    </div>
   </v-container>
 </template>
