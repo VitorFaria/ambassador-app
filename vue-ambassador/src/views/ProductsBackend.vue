@@ -11,6 +11,7 @@ import { api } from '@/services/api.ts';
     sort: '',
     page: 1
   })
+  const lastPage = ref<number>(0)
 
   async function fetchProducts() {
     errorMessage.value = null
@@ -25,6 +26,7 @@ import { api } from '@/services/api.ts';
       })
 
       products.value = filters.page === 1 ? data.data : [...products.value, ...data.data]
+      lastPage.value = data.pagination.lastPage
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
       console.error(errorMessage.value)
@@ -44,6 +46,7 @@ import { api } from '@/services/api.ts';
   <Products
     :products="products"
     :filters="filters"
+    :lastPage="lastPage"
     @setFilters="handleSetFilters"
   />
 </template>
