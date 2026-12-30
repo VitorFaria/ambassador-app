@@ -11,12 +11,15 @@ import { api } from '@/services/api.ts';
     sort: '',
     page: 1,
   })
+  const perPage = 9
+  const lastPage = ref<number>(0)
 
   onMounted(async () => {
     try {
       const {data} = await api.get<IProduct[]>('/products/frontend')
 
       products.value = data
+      lastPage.value = Math.ceil(data.length / perPage)
     } catch (err) {
       errorMessage.value = err instanceof Error ? err.message : 'Something went wrong.'
       console.error(errorMessage.value)
@@ -43,7 +46,8 @@ import { api } from '@/services/api.ts';
       })
     }
 
-    return filtered
+    lastPage.value = Math.ceil(filtered.length / perPage)
+    return filtered.slice(0, filters.page * perPage)
   })
 
   function filtersChanged(query: Partial<IProductFilters>) {
@@ -55,6 +59,7 @@ import { api } from '@/services/api.ts';
   <Products 
     :products="filteredProducts"
     :filters="filters"
+    :lastPage="lastPage"
     @setFilters="filtersChanged"
   />
 </template>
