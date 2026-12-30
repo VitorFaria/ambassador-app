@@ -11,6 +11,10 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
     filters: {
       type: Object as () => IProductFilters,
       required: false
+    },
+    lastPage: {
+      type: Number,
+      required: true
     }
   })
 
@@ -38,6 +42,7 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
   }
 
   function loadMore() {
+    console.log('HERE', props.filters)
     emit('setFilters', { page: (props.filters?.page ?? 1) + 1 })
   }
 </script>
@@ -93,7 +98,7 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
         </v-card>
       </v-col>
     </v-row>
-    <div class="d-flex justify-center mt-5">
+    <div class="d-flex justify-center mt-5" v-if="filters?.page && filters.page < lastPage">
       <Button
         variant="flat"
         color="primary"
