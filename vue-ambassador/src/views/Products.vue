@@ -2,6 +2,7 @@
 import AppTextField from '@/components/AppTextField.vue';
 import Button from '@/components/Button.vue';
 import type { IProduct, IProductFilters } from '@/types/product.interface';
+import { ref } from 'vue';
 
   const props = defineProps({
     products: {
@@ -29,6 +30,17 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
   ]
 
   const MIN_SEARCH_CHARS = 3
+
+  const selected = ref<number[]>([])
+
+  const selectProduct = (id: number) => {
+    if (selected.value.some(s => s === id)) {
+      selected.value = selected.value.filter(s => s !== id)
+      return
+    }
+
+    selected.value = [...selected.value, id]
+  }
 
   function onSearch(value: string | number | null | undefined) {
     const text = value == null ? '' : String(value).trim()
@@ -74,11 +86,14 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
       <v-col
         v-for="product in products"
         :key="product.id"
+        @click="selectProduct(product.id)"
         cols="12"
         sm="6"
         md="4"
       >
-        <v-card class="h-100">
+        <v-card
+          :class="selected.some(s => s === product.id) ? 'h-100 card-p selected' : 'h-100 card-p'"
+        >
           <v-img
             class="align-end text-white"
             height="200"
@@ -108,3 +123,13 @@ import type { IProduct, IProductFilters } from '@/types/product.interface';
     </div>
   </v-container>
 </template>
+
+<style scoped>
+  .card-p {
+    cursor:pointer
+  }
+
+  .selected {
+    border: 4px solid darkcyan
+  }
+</style>
