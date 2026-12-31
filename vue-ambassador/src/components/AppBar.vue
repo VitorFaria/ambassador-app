@@ -4,9 +4,6 @@ import store from '@/store';
 import type { IAuthenticatedUser } from '@/types/user.interface';
 import { computed } from 'vue';
 import Button from './Button.vue';
-import { useRoute } from 'vue-router';
-
-  const route = useRoute()
 
   const user = computed<IAuthenticatedUser>(() => store.getters.user)
 
