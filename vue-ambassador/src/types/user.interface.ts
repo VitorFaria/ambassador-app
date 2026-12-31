@@ -6,3 +6,5 @@ export interface IAuthenticatedUser {
   is_ambassador: boolean
   revenue: number
 }
+
+export interface IUser extends Omit<IAuthenticatedUser, 'revenue'> {}

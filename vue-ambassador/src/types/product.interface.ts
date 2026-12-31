@@ -6,6 +6,10 @@ export interface IProduct {
   price: number
 }
 
+export interface IProductLink {
+  id: number
+}
+
 export interface IProductWithPagination {
   data: IProduct[]
   pagination: IPagination
