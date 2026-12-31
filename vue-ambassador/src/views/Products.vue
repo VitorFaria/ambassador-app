@@ -86,7 +86,6 @@ import { ref } from 'vue';
   }
 
   function loadMore() {
-    console.log('HERE', props.filters)
     emit('setFilters', { page: (props.filters?.page ?? 1) + 1 })
   }
 </script>
