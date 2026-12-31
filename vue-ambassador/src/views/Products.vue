@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import AppTextField from '@/components/AppTextField.vue';
 import Button from '@/components/Button.vue';
-import type { IProduct, IProductFilters } from '@/types/product.interface';
+import { api } from '@/services/api';
+import type { IProduct, IProductFilters, IProductLink } from '@/types/product.interface';
+import type { IUser } from '@/types/user.interface';
 import { ref } from 'vue';
 
   const props = defineProps({
@@ -19,6 +21,13 @@ import { ref } from 'vue';
     }
   })
 
+  interface ILink {
+    user: IUser
+    products: IProductLink[]
+    code: string
+    id: number
+  }
+
   const emit = defineEmits<{
     setFilters: [query: Partial<IProductFilters>]
   }>()
@@ -32,6 +41,8 @@ import { ref } from 'vue';
   const MIN_SEARCH_CHARS = 3
 
   const selected = ref<number[]>([])
+  const link = ref<string>('')
+  const errorMessage = ref<string | null>(null)
 
   const selectProduct = (id: number) => {
     if (selected.value.some(s => s === id)) {
@@ -40,6 +51,27 @@ import { ref } from 'vue';
     }
 
     selected.value = [...selected.value, id]
+  }
+
+  const generateLink = async () => {
+    try {
+      const {data} = await api.post<ILink>('/links', {
+        products: selected.value
+      })
+
+      link.value = `Link generated: ${import.meta.env.VITE_CHECKOUT_URL}/${data.code}`
+    } catch(err) {
+      errorMessage.value = err instanceof Error 
+        ? err.message 
+        : 'Link was not generated. Try again in a few moments'
+      console.error(errorMessage.value)
+      link.value = ''
+    } finally {
+      setTimeout(() => {
+        link.value = ''
+        errorMessage.value = ''
+      }, 5000)
+    }
   }
 
   function onSearch(value: string | number | null | undefined) {
@@ -61,8 +93,25 @@ import { ref } from 'vue';
 
 <template>
   <v-container>
+    <div v-if="link">
+      <v-alert
+        :text=link
+        type="info"
+        variant="tonal"
+      ></v-alert>
+    </div>
+    <div v-if="errorMessage">
+      <v-alert
+        :text=errorMessage
+        type="error"
+        variant="tonal"
+      ></v-alert>
+    </div>
     <v-row>
-      <v-col cols="8" sm="8" md="8">
+      <v-col 
+        :cols="selected.length > 0 ? 6 : 8" 
+        :md="selected.length > 0 ? 6 : 8"
+      >
         <AppTextField
           :model-value="filters?.search"
           label="Search"
@@ -72,7 +121,8 @@ import { ref } from 'vue';
           @update:model-value="onSearch"
         />
       </v-col>
-      <v-col cols="4" sm="4" md="4">
+      <v-col :cols="selected.length > 0 ? 4 : 4" 
+        :md="selected.length > 0 ? 3 : 4">
         <v-select
           :model-value="filters?.sort"
           label="Sort By Price"
@@ -80,6 +130,16 @@ import { ref } from 'vue';
           variant="underlined"
           @update:model-value="onSort"
         ></v-select>
+      </v-col>
+      <v-col cols="2" md="3">
+        <Button v-if="selected.length > 0"
+          class="mt-3"
+          variant="flat"
+          size="default"
+          color="primary"
+          title="Generate Link"
+          @click="generateLink"
+        />
       </v-col>
     </v-row>
     <v-row>
